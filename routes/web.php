@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\SocialController;
 use App\Http\Controllers\LectureController;
 use App\Http\Controllers\ProfileController;
@@ -8,7 +9,6 @@ use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\admin\InfoController;
 use App\Http\Controllers\backend\UserController;
 use App\Http\Controllers\backend\AdminController;
-use App\Http\Controllers\OrderController;
 use App\Http\Controllers\frontend\CartController;
 use App\Http\Controllers\backend\CouponController;
 use App\Http\Controllers\backend\CourseController;
@@ -16,6 +16,7 @@ use App\Http\Controllers\backend\SliderController;
 use App\Http\Controllers\backend\PartnerController;
 use App\Http\Controllers\backend\SettingController;
 use App\Http\Controllers\backend\CategoryController;
+use App\Http\Controllers\frontend\PesananController;
 use App\Http\Controllers\frontend\CheckoutController;
 use App\Http\Controllers\frontend\WishlistController;
 use App\Http\Controllers\backend\InstructorController;
@@ -195,6 +196,10 @@ Route::middleware('auth')->group(function () {
 
 
 Route::resource('orders', OrderController::class)->only(['index', 'show']);
+Route::post('/pesanan/submit', [PesananController::class, 'submit']);
+Route::get('/admin/pesanan', [BackendOrderController::class, 'index'])->name('admin.order.index');
+Route::get('/admin/pesanan/show/{id}', [BackendOrderController::class, 'show'])->name('admin.order.show');
+
 
 
 

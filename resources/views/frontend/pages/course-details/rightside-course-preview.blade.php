@@ -37,21 +37,25 @@
             </a>
         </div><!-- end preview-course-video -->
         <div class="preview-course-feature-content pt-40px">
-            <p class="d-flex align-items-center pb-2">
-                <span class="fs-35 font-weight-semi-bold text-black">$76.99</span>
-                <span class="before-price mx-1">$104.99</span>
-                <span class="price-discount">24% off</span>
-            </p>
-            <p class="preview-price-discount-text pb-35px">
-                <span class="text-color-3">4 days</span> left at this price!
-            </p>
-            <div class="buy-course-btn-box">
-                <button type="button" id="pay-button" class="btn theme-btn w-100 mb-2"><i
-                        class="la la-shopping-cart fs-18 mr-1"></i> Add to cart</button>
-                         <button class="btn btn-primary" id="pay-button">Pay Now</button>
-                <button type="button" class="btn theme-btn w-100 theme-btn-white mb-2"><i
-                        class="la la-shopping-bag mr-1"></i> Buy this course</button>
-            </div>
+            <form action="/pesanan/submit" method="post" id="pesanan-form">
+                @csrf
+                <input type="hidden" name="course_id" value="{{ $course->id }}">
+                <input type="hidden" name="instructor_id" value="{{ $course->instructor_id }}">
+                <input type="hidden" name="course_title" value="{{ $course->course_title }}">
+                <input type="hidden" name="price" value="{{ $course->selling_price }}">
+                <p class="d-flex align-items-center pb-2">
+                    <span class="fs-20 font-weight-semi-bold text-black">Rp {{ number_format($course->discount_price) }}</span>
+                    <span class="before-price mx-1">Rp {{ number_format($course->selling_price) }}</span>
+                    <span class="price-discount">24% off</span>
+                </p>
+                <p class="preview-price-discount-text pb-35px">
+                    <span class="text-color-3">4 days</span> left at this price!
+                </p>
+                <div class="buy-course-btn-box">
+                    <button type="submit" class="btn theme-btn w-100 mb-2"><i
+                        class="la la-shopping-bag fs-18 mr-1"></i>Pay Now</button>
+                    </div>
+                </form>
             <p class="fs-14 text-center pb-4">30-Day Money-Back Guarantee</p>
             <div class="preview-course-incentives">
                 <h3 class="card-title fs-18 pb-2">This course includes</h3>
@@ -82,33 +86,77 @@
         </div><!-- end preview-course-content -->
     </div>
 </div><!-- end card -->
+<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ config('midtrans.client_key') }}"></script>
 
-<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ config('midtrans.client_key') }}">
-    </script>
-    <script>
-        const payButton = document.querySelector('#pay-button');
-        payButton.addEventListener('click', function(e) {
-            e.preventDefault();
+<script>
+$(document).ready(function() {
+    $('#pesanan-form').submit(function(event) {
+        event.preventDefault();
 
-            snap.pay('1', {
-                // Optional
-                onSuccess: function(result) {
-                    /* You may add your own js here, this is just example */
-                    // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
-                    console.log(result)
-                },
-                // Optional
-                onPending: function(result) {
-                    /* You may add your own js here, this is just example */
-                    // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
-                    console.log(result)
-                },
-                // Optional
-                onError: function(result) {
-                    /* You may add your own js here, this is just example */
-                    // document.getElementById('result-json').innerHTML += JSON.stringify(result, null, 2);
-                    console.log(result)
-                }
-            });
+        var formData = $(this).serialize();
+
+        Swal.fire({
+            title: 'Confirm?',
+            text: "Apakah anda ingin melanjutkan proses ini?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Pesan Sekarang!',
+            cancelButtonText: 'Tidak'
+        }).then((result) => {
+            if (result.isConfirmed) {
+               
+                Swal.fire({
+                    title: 'Loading...',
+                    text: 'Mohon tunggu pesanan sedang diproses.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading()
+                    }
+                });
+
+                $.ajax({
+                    url: "/pesanan/submit",
+                    type: 'POST',
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        Swal.close();
+                        
+                        if (response.status === 'success') {
+                            snap.pay(response.snap_token, {
+                                onSuccess: function(result) {
+                                    Swal.fire('Success!', 'Pembayaran berhasil', 'success');
+                                },
+                                onPending: function(result) {
+                                    Swal.fire('Pending', 'Menunggu pembayaran', 'info');
+                                },
+                                onError: function(result) {
+                                    Swal.fire('Error', 'Terjadi kesalahan saat pembayaran', 'error');
+                                }
+                            });
+                        } else {
+                            Swal.fire('Error', response.message, 'error');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        Swal.close();
+                        let errorMessage = 'Terjadi kesalahan';
+                        
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: errorMessage
+                        });
+                    }
+                });
+            }
         });
-    </script>
+    });
+});
+</script>

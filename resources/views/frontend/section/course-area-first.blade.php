@@ -59,13 +59,12 @@
                                                 </div>
                                             </div>
                                         </div><!-- end card-image -->
+                                        <a href="{{ route('course-details', $course->course_name_slug) }}">
                                         <div class="card-body">
                                             <h6 class="ribbon ribbon-blue-bg fs-14 mb-3">All Levels</h6>
 
                                             <h5 class="card-title">
-                                                <a href="{{ route('course-details', $course->course_name_slug) }}">
                                                     {{ \Illuminate\Support\Str::limit($course->course_name, 50) }}
-                                                </a>
                                             </h5>
 
                                             <p class="card-text">
@@ -87,8 +86,8 @@
                                             <div class="d-flex justify-content-between align-items-center">
 
                                                 <p class="card-price text-black font-weight-bold">
-                                                    ${{ $course->discount_price }} <span
-                                                        class="before-price font-weight-medium">{{ $course->selling_price }}</span>
+                                                    Rp {{ number_format($course->discount_price) }} <span
+                                                        class="before-price font-weight-medium">Rp {{ number_format($course->selling_price) }}</span>
                                                 </p>
 
 
@@ -112,16 +111,11 @@
                                                     @else
                                                         <i class="la la-heart-o"></i>
                                                     @endif
-
-
-
                                                 </div>
-
-
-
-
                                             </div>
                                         </div><!-- end card-body -->
+                                                </a>
+
                                     </div><!-- end card -->
                                 </div><!-- end col-lg-4 -->
                             @endforeach
