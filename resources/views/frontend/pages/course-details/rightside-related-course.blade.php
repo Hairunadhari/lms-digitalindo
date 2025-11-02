@@ -24,7 +24,7 @@
         @endforeach
 
         <div class="view-all-course-btn-box">
-            <a href="#" class="btn theme-btn w-100">View All Courses <i
+            <a href="#" class="btn theme-btn w-100">Lihat Semua Course <i
                     class="la la-arrow-right icon ml-1"></i></a>
         </div>
     </div>

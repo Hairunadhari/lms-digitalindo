@@ -151,13 +151,13 @@ $categories = getCategories();
 
                                     </li>
                                     <li>
-                                        <a href="#">Semua Kursus </a>
+                                        <a href="/all-course">Semua Kursus </a>
 
                                     </li>
-                                    <li>
+                                    {{-- <li>
                                         <a href="{{ route('cart') }}">Keranjang</a>
 
-                                    </li>
+                                    </li> --}}
 
                                     <li>
                                         <a href="#">Artikel </a>

@@ -155,6 +155,7 @@ Route::middleware(['auth', 'verified', 'role:user'])->prefix('user')->name('user
 
 Route::get('/', [FrontendDashboardController::class, 'home'])->name('frontend.home');
 Route::get('/course-details/{slug}', [FrontendDashboardController::class, 'view'])->name('course-details');
+Route::get('/all-course', [FrontendDashboardController::class, 'all_course'])->name('all-course');
 
 /* wishlist controller  */
 

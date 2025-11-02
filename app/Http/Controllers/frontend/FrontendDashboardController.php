@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\frontend;
 
-use App\Http\Controllers\Controller;
-use App\Models\Category;
+use App\Models\User;
 use App\Models\Course;
+use App\Models\Slider;
+use App\Models\InfoBox;
+use App\Models\Category;
+use Illuminate\Http\Request;
 use App\Models\CourseLecture;
 use App\Models\CourseSection;
-use App\Models\InfoBox;
-use App\Models\Slider;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
 class FrontendDashboardController extends Controller
@@ -23,8 +24,9 @@ class FrontendDashboardController extends Controller
         $all_categories = Category::inRandomOrder()->limit(6)->get();
         $categories = Category::all();
         $course_category = Category::with('course', 'course.user', 'course.course_goal')->get();
-
-        return view('frontend.index', compact('all_sliders', 'all_info', 'all_categories', 'categories', 'course_category'));
+        $allCourse = Course::all();
+        // dd($course);
+        return view('frontend.home', compact('all_sliders', 'all_info', 'all_categories', 'categories', 'course_category', 'allCourse'));
     }
 
     public function view($slug)
@@ -60,5 +62,13 @@ class FrontendDashboardController extends Controller
 
 
         return view('frontend.pages.course-details.index', compact('course', 'total_lecture', 'course_content', 'similarCourses', 'all_category', 'more_course_instructor', 'total_minutes', 'total_lecture_duration'));
+    }
+
+    public function all_course()
+    {
+        $all_courses = Course::with('category', 'subcategory', 'user')->paginate(12);
+        $all_category = Category::orderBy('name', 'asc')->get();
+        $instructor = User::where('role','instructor')->get();
+        return view('frontend.all_course', compact('all_courses', 'all_category', 'instructor'));
     }
 }

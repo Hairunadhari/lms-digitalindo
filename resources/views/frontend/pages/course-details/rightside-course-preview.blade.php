@@ -42,45 +42,41 @@
                 <input type="hidden" name="course_id" value="{{ $course->id }}">
                 <input type="hidden" name="instructor_id" value="{{ $course->instructor_id }}">
                 <input type="hidden" name="course_title" value="{{ $course->course_title }}">
-                <input type="hidden" name="price" value="{{ $course->selling_price }}">
+                <input type="hidden" name="price" value="{{ $course->discount_price }}">
                 <p class="d-flex align-items-center pb-2">
                     <span class="fs-20 font-weight-semi-bold text-black">Rp {{ number_format($course->discount_price) }}</span>
                     <span class="before-price mx-1">Rp {{ number_format($course->selling_price) }}</span>
                     <span class="price-discount">24% off</span>
                 </p>
                 <p class="preview-price-discount-text pb-35px">
-                    <span class="text-color-3">4 days</span> left at this price!
+                    <span class="text-color-3">4 hari</span> tersisa dengan harga ini!
                 </p>
                 <div class="buy-course-btn-box">
                     <button type="submit" class="btn theme-btn w-100 mb-2"><i
-                        class="la la-shopping-bag fs-18 mr-1"></i>Pay Now</button>
+                        class="la la-shopping-bag fs-18 mr-1"></i>Beli Sekarang</button>
                     </div>
                 </form>
-            <p class="fs-14 text-center pb-4">30-Day Money-Back Guarantee</p>
+            <p class="fs-14 text-center pb-4">Garansi 30-hari uang kembali</p>
             <div class="preview-course-incentives">
-                <h3 class="card-title fs-18 pb-2">This course includes</h3>
-                <ul class="generic-list-item pb-3">
-                    <li><i class="la la-play-circle-o mr-2 text-color"></i>2.5 hours on-demand
-                        video</li>
-                    <li><i class="la la-file mr-2 text-color"></i>34 articles</li>
-                    <li><i class="la la-file-text mr-2 text-color"></i>12 downloadable
-                        resources</li>
-                    <li><i class="la la-code mr-2 text-color"></i>51 coding exercises</li>
-                    <li><i class="la la-key mr-2 text-color"></i>Full lifetime access</li>
-                    <li><i class="la la-television mr-2 text-color"></i>Access on mobile and
-                        TV</li>
-                    <li><i class="la la-certificate mr-2 text-color"></i>Certificate of
-                        Completion</li>
-                </ul>
+               <h3 class="card-title fs-18 pb-2">Kursus ini mencakup</h3>
+<ul class="generic-list-item pb-3">
+    <li><i class="la la-play-circle-o mr-2 text-color"></i>2,5 jam video sesuai permintaan</li>
+    <li><i class="la la-file mr-2 text-color"></i>34 artikel</li>
+    <li><i class="la la-file-text mr-2 text-color"></i>12 sumber daya yang dapat diunduh</li>
+    <li><i class="la la-code mr-2 text-color"></i>51 latihan pemrograman</li>
+    <li><i class="la la-key mr-2 text-color"></i>Akses seumur hidup penuh</li>
+    <li><i class="la la-television mr-2 text-color"></i>Dapat diakses di ponsel dan TV</li>
+    <li><i class="la la-certificate mr-2 text-color"></i>Sertifikat penyelesaian</li>
+</ul>
+
                 <div class="section-block"></div>
                 <div class="buy-for-team-container pt-4">
-                    <h3 class="fs-18 font-weight-semi-bold pb-2">Training 5 or more people?
-                    </h3>
-                    <p class="lh-24 pb-3">Get your team access to 3,000+ top Aduca courses
-                        anytime, anywhere.</p>
-                    <a href="for-business.html"
-                        class="btn theme-btn theme-btn-sm theme-btn-transparent lh-30 w-100">Try
-                        Aduca for Business</a>
+                  <h3 class="fs-18 font-weight-semi-bold pb-2">Melatih 5 orang atau lebih?</h3>
+<p class="lh-24 pb-3">Berikan tim Anda akses ke lebih dari 3.000 kursus terbaik di Aduca, kapan pun dan di mana pun.</p>
+<a href="for-business.html" class="btn theme-btn theme-btn-sm theme-btn-transparent lh-30 w-100">
+    Coba Aduca untuk Bisnis
+</a>
+
                 </div>
             </div><!-- end preview-course-incentives -->
         </div><!-- end preview-course-content -->

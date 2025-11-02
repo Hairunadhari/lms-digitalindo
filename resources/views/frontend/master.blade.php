@@ -13,7 +13,7 @@
     <!-- Favicon -->
     <link rel="icon" sizes="16x16" href="{{ asset('frontend/images/logo_digitalindo.png') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -36,30 +36,10 @@
 
     @yield('content')
 
-
-    
-
-
-    <!--START COURSE AREA-->
-    @include('frontend.section.course-area')
-
-
-    <!--START FUNFACT AREA -->
-    @include('frontend.section.funfact')
-
-
-
-    <!--START CTA AREA-->
-    @include('frontend.section.cta')
-
-    <!--START TESTIMONIAL AREA-->
-    @include('frontend.section.testmonial')
-
-
     <div class="section-block"></div>
 
     <!--START ABOUT AREA-->
-    @include('frontend.section.about')
+    {{-- @include('frontend.section.about') --}}
 
 
 
