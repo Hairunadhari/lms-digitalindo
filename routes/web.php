@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\SocialController;
+use App\Http\Controllers\UlasanController;
 use App\Http\Controllers\LectureController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\KeranjangController;
@@ -155,7 +156,7 @@ Route::middleware(['auth', 'verified', 'role:user'])->prefix('user')->name('user
 
 Route::get('/', [FrontendDashboardController::class, 'home'])->name('frontend.home');
 Route::get('/course-details/{slug}', [FrontendDashboardController::class, 'view'])->name('course-details');
-Route::get('/all-course', [FrontendDashboardController::class, 'all_course'])->name('all-course');
+Route::get('/all-course/{filters?}', [FrontendDashboardController::class, 'all_course'])->name('all-course');
 
 /* wishlist controller  */
 
@@ -200,7 +201,7 @@ Route::resource('orders', OrderController::class)->only(['index', 'show']);
 Route::post('/pesanan/submit', [PesananController::class, 'submit']);
 Route::get('/admin/pesanan', [BackendOrderController::class, 'index'])->name('admin.order.index');
 Route::get('/admin/pesanan/show/{id}', [BackendOrderController::class, 'show'])->name('admin.order.show');
-
+Route::post('/review', [UlasanController::class, 'store'])->name('review.store');
 
 
 

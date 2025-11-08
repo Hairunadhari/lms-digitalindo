@@ -28,4 +28,9 @@ class Course extends Model
         return $this->hasMany(CourseGoal::class, 'course_id', 'id');
     }
 
+     public function ulasan()
+    {
+        return $this->hasMany(Ulasan::class);
+    }
+
 }

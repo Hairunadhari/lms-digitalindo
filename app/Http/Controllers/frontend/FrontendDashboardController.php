@@ -64,11 +64,55 @@ class FrontendDashboardController extends Controller
         return view('frontend.pages.course-details.index', compact('course', 'total_lecture', 'course_content', 'similarCourses', 'all_category', 'more_course_instructor', 'total_minutes', 'total_lecture_duration'));
     }
 
-    public function all_course()
+    public function all_course(Request $request)
     {
-        $all_courses = Course::with('category', 'subcategory', 'user')->paginate(12);
-        $all_category = Category::orderBy('name', 'asc')->get();
+        // Ambil parameter filter dari berbagai sumber
+        $selectedCategories = $request->input('categories', []);
+        $selectedInstructors = $request->input('instructor', []);
+        $searchQuery = $request->input('search', '');
+        
+        // Jika categories berupa string (dari single click), konversi ke array
+        if (!is_array($selectedCategories)) {
+            $selectedCategories = [$selectedCategories];
+        }
+        
+        // Query dasar
+        $query = Course::with(['category', 'user']);
+        
+        // Filter pencarian jika ada
+        if (!empty($searchQuery)) {
+            $query->where(function($q) use ($searchQuery) {
+                $q->where('course_title', 'LIKE', "%{$searchQuery}%")
+                ->orWhereHas('user', function($userQuery) use ($searchQuery) {
+                    $userQuery->where('name', 'LIKE', "%{$searchQuery}%");
+                })
+                ->orWhereHas('category', function($categoryQuery) use ($searchQuery) {
+                    $categoryQuery->where('name', 'LIKE', "%{$searchQuery}%");
+                });
+            });
+        }
+        
+        // Filter kategori jika ada
+        if (!empty($selectedCategories)) {
+            $query->whereIn('category_id', $selectedCategories);
+        }
+        
+        // Filter instructor jika ada
+        if (!empty($selectedInstructors)) {
+            $query->whereIn('instructor_id', $selectedInstructors);
+        }
+        
+        $all_courses = $query->get();
+        $all_category = Category::all();
         $instructor = User::where('role','instructor')->get();
-        return view('frontend.all_course', compact('all_courses', 'all_category', 'instructor'));
+        
+        return view('frontend.all_course', compact(
+            'all_courses', 
+            'all_category', 
+            'instructor', 
+            'selectedCategories', 
+            'selectedInstructors',
+            'searchQuery'
+        ));
     }
 }

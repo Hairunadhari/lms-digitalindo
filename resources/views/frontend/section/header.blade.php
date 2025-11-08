@@ -1,8 +1,6 @@
-
 <?php
 $categories = getCategories();
 ?>
-
 <header class="header-menu-area bg-white">
     <div class="header-top pr-150px pl-150px border-bottom border-bottom-gray py-1">
         <div class="container-fluid">
@@ -10,13 +8,10 @@ $categories = getCategories();
                 <div class="col-lg-6">
                     <div class="header-widget">
                         <ul class="generic-list-item d-flex flex-wrap align-items-center fs-14">
-                           <li class="d-flex align-items-center pr-3 mr-3 border-right border-right-gray">
-  <i class="la la-phone mr-1"></i>
-  <a href="tel:081319822025" class="phone-link">081319822025</a>
-</li>
-
-
-
+                            <li class="d-flex align-items-center pr-3 mr-3 border-right border-right-gray">
+                                <i class="la la-phone mr-1"></i>
+                                <a href="tel:081319822025" class="phone-link">081319822025</a>
+                            </li>
                             <li class="d-flex align-items-center"><i class="la la-envelope-o mr-1"></i><a
                                     href="digitalindoacademy@gmail.com"> digitalindoacademy@gmail.com</a></li>
                         </ul>
@@ -48,39 +43,34 @@ $categories = getCategories();
                         </div>
 
                         @if (!auth()->user())
-                            <ul
-                                class="generic-list-item d-flex flex-wrap align-items-center fs-14 border-left border-left-gray pl-3 ml-3">
-                                <li class="d-flex align-items-center pr-3 mr-3 border-right border-right-gray"><i
-                                        class="la la-sign-in mr-1"></i><a href="{{ route('login') }}"> Login</a></li>
-                                <li class="d-flex align-items-center"><i class="la la-user mr-1"></i><a
-                                        href="{{ route('register') }}"> Register</a></li>
-                            </ul>
+                        <ul
+                            class="generic-list-item d-flex flex-wrap align-items-center fs-14 border-left border-left-gray pl-3 ml-3">
+                            <li class="d-flex align-items-center pr-3 mr-3 border-right border-right-gray"><i
+                                    class="la la-sign-in mr-1"></i><a href="{{ route('login') }}"> Login</a></li>
+                            <li class="d-flex align-items-center"><i class="la la-user mr-1"></i><a
+                                    href="{{ route('register') }}"> Register</a></li>
+                        </ul>
                         @else
-                            <ul
-                                class="generic-list-item d-flex flex-wrap align-items-center fs-14 border-left border-left-gray pl-3 ml-3">
-                                <li class="d-flex align-items-center pr-3 mr-3 border-right border-right-gray"><i
-                                        class="la la-sign-in mr-1"></i>
+                        <ul
+                            class="generic-list-item d-flex flex-wrap align-items-center fs-14 border-left border-left-gray pl-3 ml-3">
+                            <li class="d-flex align-items-center pr-3 mr-3 border-right border-right-gray"><i
+                                    class="la la-sign-in mr-1"></i>
 
-                                    @if (auth()->user()->role == 'user')
-                                        <a href="{{ route('user.dashboard') }}">Dashboard</a>
-                                    @endif
+                                @if (auth()->user()->role == 'user')
+                                <a href="{{ route('user.dashboard') }}">Dashboard</a>
+                                @endif
 
-                                    @if (auth()->user()->role == 'admin')
-                                        <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-                                    @endif
+                                @if (auth()->user()->role == 'admin')
+                                <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+                                @endif
 
-                                    @if (auth()->user()->role == 'instructor')
-                                        <a href="{{ route('instructor.dashboard') }}">Dashboard</a>
-                                    @endif
-                                </li>
+                                @if (auth()->user()->role == 'instructor')
+                                <a href="{{ route('instructor.dashboard') }}">Dashboard</a>
+                                @endif
+                            </li>
 
-                            </ul>
+                        </ul>
                         @endif
-
-
-
-
-
                     </div><!-- end header-widget -->
                 </div><!-- end col-lg-6 -->
             </div><!-- end row -->
@@ -93,7 +83,9 @@ $categories = getCategories();
                 <div class="row align-items-center">
                     <div class="col-lg-2">
                         <div class="logo-box">
-                            <a href="{{ route('frontend.home') }}" class="logo"><img src="{{asset('frontend/images/logo_daa.png')}}" alt="logo" style="width: 100px;"></a>
+                            <a href="{{ route('frontend.home') }}" class="logo"><img
+                                    src="{{asset('frontend/images/logo_daa.png')}}" alt="logo"
+                                    style="width: 100px;"></a>
                             <div class="user-btn-action">
                                 <div class="search-menu-toggle icon-element icon-element-sm shadow-sm mr-2"
                                     data-toggle="tooltip" data-placement="top" title="Search">
@@ -117,70 +109,75 @@ $categories = getCategories();
                                     <li>
                                         <a href="#">Kategori <i class="la la-angle-down fs-12"></i></a>
                                         <ul class="cat-dropdown-menu">
-
                                             @foreach($categories as $item)
                                             <li>
-                                                <a href="course-grid.html">{{$item->name}} <i
-                                                        class="la la-angle-right"></i></a>
+                                                <!-- Arahkan ke route all-course dengan parameter kategori -->
+                                                <a href="{{ route('all-course', ['categories[]' => $item->id]) }}">
+                                                    {{$item->name}} <i class="la la-angle-right"></i>
+                                                </a>
                                                 <ul class="sub-menu">
                                                     @foreach ($item['subcategory'] as $data)
-                                                    <li><a href="#">{{$data->name}}</a></li>
+                                                    <!-- Untuk subkategori, bisa tambahkan parameter tambahan -->
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('all-course', ['categories[]' => $item->id, 'subcategories[]' => $data->id]) }}">
+                                                            {{$data->name}}
+                                                        </a>
+                                                    </li>
                                                     @endforeach
-
                                                 </ul>
                                             </li>
                                             @endforeach
-
-
-
+                                            <!-- Tambahkan link ke halaman filter lengkap -->
+                                            <li class="divider"></li>
+                                            <li>
+                                                <a href="{{ route('all-course') }}" class="text-primary">
+                                                    <i class="la la-filter"></i> Semua Kategori
+                                                </a>
+                                            </li>
                                         </ul>
                                     </li>
                                 </ul>
                             </div><!-- end menu-category -->
-                            <form method="post">
-                                <div class="form-group mb-0">
-                                    <input class="form-control form--control pl-3" type="text" name="search"
-                                        placeholder="Cari Disini ">
-                                    <span class="la la-search search-icon"></span>
-                                </div>
-                            </form>
+                            
+                            <!-- FORM SEARCH YANG DIUPDATE -->
+                           <form action="{{ route('all-course') }}" method="get" class="search-form">
+    <div class="form-group mb-0 position-relative">
+        <input class="form-control form--control pl-3 pr-5" type="text" name="search"
+               placeholder="Cari Disini" value="{{ request('search') }}">
+        <button type="submit" class="form-btn position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #6c757d;" aria-label="Search button">
+            <span class="la la-search search-icon"></span>
+        </button>
+    </div>
+</form>
+                            
                             <nav class="main-menu">
                                 <ul>
                                     <li>
                                         <a href="/">Beranda </a>
-
                                     </li>
                                     <li>
                                         <a href="/all-course">Semua Kursus </a>
-
                                     </li>
                                     {{-- <li>
                                         <a href="{{ route('cart') }}">Keranjang</a>
-
                                     </li> --}}
-
                                     <li>
                                         <a href="#">Artikel </a>
-
                                     </li>
                                 </ul><!-- end ul -->
                             </nav><!-- end main-menu -->
 
-
-
-                             <!-----wishlist start--->
-
-                             <div class="shop-cart mr-4">
+                            <!-----wishlist start--->
+                            <div class="shop-cart mr-4">
                                 <ul>
                                     <li>
                                         <p class="shop-cart-btn d-flex align-items-center">
-
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                                 fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
                                                 <path
                                                     d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15" />
                                             </svg>
-
                                             <?php
                                             if (auth()->check()) {
                                                 $user_id = auth()->user()->id; // Get the authenticated user's ID
@@ -192,91 +189,49 @@ $categories = getCategories();
                                                 $wishlist_count = 0; // No wishlist count if not logged in
                                             }
                                             ?>
-
-
                                             <span class="product-count" id="wishlist-count"
                                                 style="margin-left: 5px">{{ $wishlist_count }}</span>
-
                                         </p>
-
                                         <div id="wishlist-course">
-
                                             <!---ajax loaded wishlist  frontend.pages.home.partial.wishlist  -->
-
-
-
                                         </div>
-
-
                                     </li>
                                 </ul>
                             </div><!-- end wishlist -->
 
-
                             <div class="shop-cart mr-4" id='cart'>
-
                                 <!--ajax loaded for cart frontend.pages.home.partial.cart  -->
-
                             </div><!-- end shop-cart -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                         </div><!-- end menu-wrapper -->
                     </div><!-- end col-lg-10 -->
                 </div><!-- end row -->
             </div>
         </div><!-- end container-fluid -->
     </div><!-- end header-menu-content -->
-
-
     <div class="off-canvas-menu custom-scrollbar-styled main-off-canvas-menu">
-        <div class="off-canvas-menu-close main-menu-close icon-element icon-element-sm shadow-sm"
-            data-toggle="tooltip" data-placement="left" title="Close menu">
+        <div class="off-canvas-menu-close main-menu-close icon-element icon-element-sm shadow-sm" data-toggle="tooltip"
+            data-placement="left" title="Close menu">
             <i class="la la-times"></i>
         </div><!-- end off-canvas-menu-close -->
         <ul class="generic-list-item off-canvas-menu-list pt-90px">
             <li>
                 <a href="#">Home</a>
-
             </li>
             <li>
                 <a href="#">cart</a>
-
             </li>
             <li>
                 <a href="{{ route('login') }}">Login</a>
-
             </li>
             <li>
                 <a href=""">All Courses</a>
-
             </li>
             <li>
                 <a href="">Blog</a>
-
             </li>
-
             <li>
                 <a href="">Contact Us</a>
-
             </li>
-
         </ul>
     </div><!-- end off-canvas-menu -->
-
-
-
-
 </header><!-- end header-menu-area -->

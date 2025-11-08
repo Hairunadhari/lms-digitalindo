@@ -1,92 +1,86 @@
 @extends('frontend.master')
 @section('content')
+<section class="breadcrumb-area section-padding img-bg-2">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="breadcrumb-content d-flex flex-wrap align-items-center justify-content-between">
+            <div class="section-heading">
+                <h2 class="section__title text-white" style="text-transform: capitalize">semua kursus</h2>
+            </div>
+            <ul class="generic-list-item generic-list-item-white generic-list-item-arrow d-flex flex-wrap align-items-center">
+                <li><a href="/">Home</a></li>
+                <li>Pages</li>
+                <li style="text-transform: capitalize">semua-kursus</li>
+            </ul>
+        </div><!-- end breadcrumb-content -->
+    </div><!-- end container -->
+</section>
 <section class="course-area section--padding">
     <div class="container">
 
         <div class="filter-bar mb-4">
             <div class="filter-bar-inner d-flex flex-wrap align-items-center justify-content-between">
-                <p class="fs-14">Kami menemukan <span class="text-black">2</span> kursus yang tersedia untuk Anda</p>
-<div class="d-flex flex-wrap align-items-center">
-                    <ul class="filter-nav mr-3">
-                        <li><a href="/all-courses/grid-view" data-toggle="tooltip" data-placement="top" title=""
-                                class="active" data-original-title="Grid View"><span class="la la-th-large"></span></a>
-                        </li>
-                        <li><a href="/all-courses/list-view" data-toggle="tooltip" data-placement="top" title=""
-                                data-original-title="List View"><span class="la la-list"></span></a></li>
-                    </ul>
-
+                <p class="fs-14">Kami menemukan <span class="text-black">{{ $all_courses->count() }}</span> kursus yang tersedia untuk Anda</p>
+                <div class="d-flex flex-wrap align-items-center">
                 </div>
             </div><!-- end filter-bar-inner -->
         </div><!-- end filter-bar -->
-
-
-
         <div class="row">
-
-
-
             <div class="col-lg-4">
-
-                <div class="sidebar mb-5">
-
-
-                    <div class="card card-item">
-                        <div class="card-body">
-                            <h3 class="card-title fs-18 pb-2">Kategori</h3>
-                            <div class="divider"><span></span></div>
-                            @foreach ($all_category as $item)
-
-                            <div class="custom-control custom-checkbox mb-1 fs-15">
-                                <input type="checkbox" class="custom-control-input category-filter category-checkbox"
-                                    id="catCheckbox_11" name="categories[]" value="photography">
-                                <label class="custom-control-label custom--control-label text-black"
-                                    for="catCheckbox_11">
-                                    {{$item->name}}<span class="ml-1 text-gray">
-                                        (0)
-                                    </span>
-                                </label>
-                            </div>
-
-                            @endforeach
-                        </div>
-                    </div><!-- end card -->
-
-
-                    <div class="card card-item">
-                        <div class="card-body">
-                            <h3 class="card-title fs-18 pb-2">Instructors</h3>
-                            <div class="divider"><span></span></div>
-                           @foreach ($instructor as $item)
-                               
-                           @endforeach
-                            <div class="custom-control custom-checkbox mb-1 fs-15">
-                                <input type="checkbox" class="custom-control-input instructor-checkbox"
-                                    id="instructorCheckbox39" value="IDinjeVblzEhDSHjEm">
-                                <label class="custom-control-label custom--control-label text-black"
-                                    for="instructorCheckbox39">
-                                    {{$item->name}} <span class="ml-1 text-gray"></span>
-                                </label>
-                            </div><!-- end custom-control -->
-
-
-                        </div>
-                    </div><!-- end card -->
-
-                </div><!-- end sidebar -->
+               <div class="sidebar mb-5">
+    <!-- Ubah method dari POST ke GET -->
+   <form action="{{ route('all-course') }}" method="get">
+    <button type="submit" class="btn btn-primary mb-2">Cari Data</button>
+    
+    <div class="card card-item">
+        <div class="card-body">
+            <h3 class="card-title fs-18 pb-2">Kategori</h3>
+            <div class="divider"><span></span></div>
+            @foreach ($all_category as $item)
+            <div class="custom-control custom-checkbox mb-1 fs-15">
+                <input type="checkbox" class="custom-control-input category-filter category-checkbox"
+                    id="catCheckbox_{{$item->id}}" name="categories[]" value="{{$item->id}}"
+                    {{ in_array($item->id, request('categories', [])) ? 'checked' : '' }}>
+                <label class="custom-control-label custom--control-label text-black"
+                    for="catCheckbox_{{$item->id}}">
+                    {{$item->name}}
+                </label>
+            </div>
+            @endforeach
+        </div>
+    </div><!-- end card -->
+    
+    <div class="card card-item">
+        <div class="card-body">
+            <h3 class="card-title fs-18 pb-2">Instructors</h3>
+            <div class="divider"><span></span></div>
+            @foreach ($instructor as $item)
+            <div class="custom-control custom-checkbox mb-1 fs-15">
+                <input type="checkbox" class="custom-control-input instructor-checkbox"
+                    id="instructorCheckbox{{$item->id}}" name="instructor[]" value="{{$item->id}}"
+                    {{ in_array($item->id, request('instructor', [])) ? 'checked' : '' }}>
+                <label class="custom-control-label custom--control-label text-black"
+                    for="instructorCheckbox{{$item->id}}">
+                    {{$item->name}} 
+                </label>
+            </div><!-- end custom-control -->
+            @endforeach
+        </div>
+    </div><!-- end card -->
+</form>
+</div><!-- end sidebar -->
             </div>
 
             <div class="col-lg-8 course-main-content" id="">
+                @if($all_courses->count() > 0)
                 <div class="row">
-                    
                     @foreach ($all_courses as $item)
-                        
                     <div class="col-lg-6 responsive-column-half">
-
                         <div class="card card-item card-preview"
                             data-tooltip-content="#powerful-business-writing-how-to-write-concisely">
 
                             <div class="card-image">
-                                <a href="course-details.html" class="d-block">
+                                <a href="#" class="d-block">
                                     <img class="card-img-top lazy" width="200" height="200"
                                         src="{{$item->course_image}}"
                                         data-src="{{$item->course_image}}"
@@ -108,7 +102,7 @@
                                 </h6>
 
                                 <h5 class="card-title"><a
-                                        href="/course-details/{{$item->course_name_slug}}'">{{$item->course_title}}</a>
+                                        href="/course-details/{{$item->course_name_slug}}">{{$item->course_title}}</a>
                                 </h5>
 
                                 <p class="card-text">
@@ -151,52 +145,51 @@
                             </div>
 
                         </div>
-
-
                     </div><!-- end col-lg-6 -->
                     @endforeach
-
                 </div>
+                
                 <div class="text-center py-3">
                     <nav aria-label="Page navigation example" class="pagination-box">
                         <ul class="pagination justify-content-center">
-
                             <li class="page-item disabled">
                                 <span class="page-link"><i class="la la-arrow-left"></i></span>
                             </li>
-
-
                             <li class="page-item active"><span class="page-link">1</span></li>
-
-
                             <li class="page-item disabled">
                                 <span class="page-link"><i class="la la-arrow-right"></i></span>
                             </li>
                         </ul>
                     </nav>
-                    <p class="fs-14 pt-2">Showing 1-10 of 10
-                        results</p>
+                    <p class="fs-14 pt-2">Showing 1-{{ $all_courses->count() }} of {{ $all_courses->count() }} results</p>
                 </div>
-
-                <!-----------
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
----->
-
-
+                
+                @else
+                <!-- Tampilan ketika tidak ada kursus -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card card-item text-center py-5">
+                            <div class="card-body">
+                                <div class="empty-state">
+                                    <i class="la la-book la-5x text-muted mb-4"></i>
+                                    <h3 class="card-title fs-24">Kursus Tidak Ditemukan</h3>
+                                    <p class="card-text text-muted fs-16">
+                                        Maaf, tidak ada kursus yang sesuai dengan filter yang Anda pilih.
+                                    </p>
+                                    <div class="mt-4">
+                                        <a href="{{ route('all-course') }}" class="btn btn-primary btn-lg">
+                                            <i class="la la-refresh mr-2"></i>Reset Filter
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endif
 
             </div><!-- end col-lg-8 -->
-
-
-
-
         </div><!-- end row -->
-
-
-
-
-
     </div><!-- end container -->
 </section>
 @endsection
